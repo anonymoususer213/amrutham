@@ -72,7 +72,7 @@ export default function ContactPage() {
       center: [PRIMARY_COORDS.lat, PRIMARY_COORDS.lng],
       zoom: 13,
       minZoom: 4,
-      maxZoom: 18,
+      maxZoom: 17,
       scrollWheelZoom: true, // Smooth scroll wheel zoom enabled (scroll down to zoom out)
       wheelDebounceTime: 40,
       zoomControl: false, // Custom styled controls
@@ -84,7 +84,7 @@ export default function ContactPage() {
     const esriLayer = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
       {
-        maxZoom: 19,
+        maxZoom: 17,
         attribution: 'Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012'
       }
     );
@@ -96,7 +96,7 @@ export default function ContactPage() {
         map._osmFallbackAdded = true;
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           subdomains: ['a', 'b', 'c'],
-          maxZoom: 19,
+          maxZoom: 17,
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
       }
@@ -728,7 +728,8 @@ Message: ${lastSentPayload?.message || formData.message}`}
                   type="button"
                   onClick={handleZoomIn}
                   className="map-control-btn"
-                  title="Zoom in"
+                  disabled={currentZoom >= 17}
+                  title={currentZoom >= 17 ? "Maximum zoom reached (17x)" : "Zoom in"}
                   aria-label="Zoom in on map"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
