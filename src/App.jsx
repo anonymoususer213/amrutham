@@ -20,6 +20,18 @@ const CAROUSEL_PRODUCTS = [
     alt: 'Amrutham Traditional Health Mix Sathu Maavu'
   },
   {
+    id: 'pearl-millet-flour',
+    name: 'PEARL MILLET FLOUR',
+    image: '/assets/product-pearl-millet.png',
+    alt: 'Amrutham Pearl Millet Flour Kambu Maavu'
+  },
+  {
+    id: 'finger-millet-flour',
+    name: 'FINGER MILLET FLOUR',
+    image: '/assets/product-finger-millet.png',
+    alt: 'Amrutham Finger Millet Flour Ragi Maavu'
+  },
+  {
     id: 'black-urad-dal-powder',
     name: 'BLACK URAD DAL POWDER',
     image: '/assets/product-black-urad.png',

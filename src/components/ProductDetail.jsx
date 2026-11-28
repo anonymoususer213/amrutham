@@ -95,12 +95,21 @@ export default function ProductDetail({
       .split(/,\s*|\band\s+/)
       .map(item => item.trim().replace(/\.$/, ''))
       .filter(Boolean);
-  }, [product?.accordions]);
+  }, [product]);
 
   // Nutrition rows
   const nutritionRows = useMemo(() => {
     return product?.accordions?.find(a => a.id === 'nutritional-info')?.table || [];
-  }, [product?.accordions]);
+  }, [product]);
+
+  // Suggested preparations & recipes
+  const recipeChips = useMemo(() => {
+    const raw = product?.accordions?.find(a => a.id === 'recipes' || a.id === 'suggested-recipes')?.content || '';
+    return raw
+      .split(/,\s*/)
+      .map(item => item.trim().replace(/\.$/, ''))
+      .filter(Boolean);
+  }, [product]);
 
   // Reset pack & image state when product changes
   useEffect(() => {
@@ -139,7 +148,7 @@ export default function ProductDetail({
   };
 
   // Cart integration
-  const { addToCart, addedKeys, openCart } = useCart();
+  const { addToCart, addedKeys } = useCart();
   const cartItemKey = `${product.id}__${selectedPackIndex}`;
   const justAdded = !!addedKeys[cartItemKey];
 
@@ -311,9 +320,25 @@ export default function ProductDetail({
                     </p>
                   )}
 
-                  <div className="product-weight-tag">
-                    <span className="weight-dot" aria-hidden="true" />
-                    <span>Selected Weight: <strong>{selectedPack.size}</strong></span>
+                  <div className="product-meta-row">
+                    <div className="product-weight-tag">
+                      <span className="weight-dot" aria-hidden="true" />
+                      <span>Selected Weight: <strong>{selectedPack.size}</strong></span>
+                      {product.packagingNote && (
+                        <span className="product-packaging-note" title={product.packagingNote}>
+                          ({product.packagingNote})
+                        </span>
+                      )}
+                    </div>
+
+                    {product.isVegetarian && (
+                      <div className="product-veg-badge" title="100% Vegetarian (Green dot mark)">
+                        <span className="veg-icon-box" aria-hidden="true">
+                          <span className="veg-icon-dot" />
+                        </span>
+                        <span className="veg-text">100% VEGETARIAN</span>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -571,6 +596,57 @@ export default function ProductDetail({
 
                   <div className="editorial-row-divider" aria-hidden="true" />
                 </div>
+
+                {/* Row 3: SUGGESTED PREPARATIONS / RECIPES */}
+                {recipeChips.length > 0 && (
+                  <div className={`editorial-row ${activeInfoCard === 'recipes' ? 'is-open' : ''}`}>
+                    <button
+                      type="button"
+                      className="editorial-row-header"
+                      onClick={() => setActiveInfoCard((prev) => (prev === 'recipes' ? null : 'recipes'))}
+                      aria-expanded={activeInfoCard === 'recipes'}
+                      aria-controls="editorial-content-recipes"
+                    >
+                      <span className="editorial-row-title">SUGGESTED PREPARATIONS & RECIPES</span>
+                      <span className="editorial-chevron-wrap" aria-hidden="true">
+                        <svg
+                          className={`editorial-chevron ${activeInfoCard === 'recipes' ? 'is-rotated' : ''}`}
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </span>
+                    </button>
+
+                    <div 
+                      id="editorial-content-recipes" 
+                      className="editorial-row-content"
+                    >
+                      <div className="editorial-row-inner">
+                        <div className="editorial-recipes-flow">
+                          {recipeChips.map((recipe, idx) => (
+                            <span key={idx} className="editorial-recipe-pill">
+                              <span className="editorial-recipe-star" aria-hidden="true">✦</span>
+                              <span>{recipe}</span>
+                            </span>
+                          ))}
+                        </div>
+                        <p className="editorial-footnote">
+                          *Traditional Tamil Nadu preparations celebrated for sustained energy and digestion.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="editorial-row-divider" aria-hidden="true" />
+                  </div>
+                )}
 
               </div>
 
